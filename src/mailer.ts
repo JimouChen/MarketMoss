@@ -9,12 +9,11 @@ export function createNotificationSender(
 ): NotifyPost {
   const username = env.SMTP_USERNAME?.trim();
   const password = env.SMTP_PASSWORD?.trim();
-  const recipient = env.MAIL_TO?.trim() || "neaya1024@qq.com";
-
   if (!username || !password) {
     throw new Error("请配置 SMTP_USERNAME 和 SMTP_PASSWORD");
   }
 
+  const recipient = username;
   const transporter = nodemailer.createTransport({
     host: "smtp.qq.com",
     port: 465,
@@ -33,6 +32,6 @@ export function createNotificationSender(
       subject: `[MarketMoss] 同花顺新帖子 ${publishedAt}`,
       text: `发布时间：${publishedAt}\n帖子链接：${post.url}\n\n${post.content}\n`,
     });
-    console.log(`邮件已发送至 ${recipient}，messageId=${result.messageId}`);
+    console.log(`邮件已发送，messageId=${result.messageId}`);
   };
 }

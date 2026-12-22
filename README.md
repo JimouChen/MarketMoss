@@ -8,10 +8,10 @@
 
 在仓库的 **Settings → Secrets and variables → Actions** 中添加：
 
-- `SMTP_USERNAME`：发件 QQ 邮箱。
+- `SMTP_USERNAME`：发件 QQ 邮箱，同时也是默认收件邮箱。
 - `SMTP_PASSWORD`：QQ 邮箱的 SMTP 授权码，不是登录密码。
 
-通知默认发送至 `neaya1024@qq.com`。工作流需要 `contents: write` 权限，用于将新帖和去重状态提交到 `data/ths`；不会提交其他路径的修改。
+通知将发送至 `SMTP_USERNAME` 配置的邮箱。工作流需要 `contents: write` 权限，用于将新帖和去重状态提交到 `data/ths`；不会提交其他路径的修改。
 
 ## 本地运行
 
@@ -23,7 +23,7 @@ npm test
 SMTP_USERNAME="你的QQ邮箱" SMTP_PASSWORD="SMTP授权码" npm start
 ```
 
-本地默认只检查一次。需要持续轮询时，可设置 `POLL_DURATION_MS=285000`；`POLL_INTERVAL_MS` 默认是 `30000`。也可以通过 `MAIL_TO` 修改收件人，通过 `DATA_DIR` 修改数据目录。
+本地默认只检查一次。需要持续轮询时，可设置 `POLL_DURATION_MS=285000`；`POLL_INTERVAL_MS` 默认是 `30000`。也可以通过 `DATA_DIR` 修改数据目录。
 
 ## 数据格式
 

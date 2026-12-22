@@ -19,7 +19,6 @@ jobs:
     env:
       SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}
       SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
-      MAIL_TO: neaya1024@qq.com
       POLL_INTERVAL_MS: "30000"
       POLL_DURATION_MS: "285000"
     steps:
