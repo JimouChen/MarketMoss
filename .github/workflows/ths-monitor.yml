@@ -2,7 +2,7 @@ name: Monitor THS posts
 
 on:
   schedule:
-    - cron: "2-59/5 * * * *"
+    - cron: "7,37 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -15,12 +15,12 @@ concurrency:
 jobs:
   monitor:
     runs-on: ubuntu-latest
-    timeout-minutes: 7
+    timeout-minutes: 35
     env:
       SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}
       SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
       POLL_INTERVAL_MS: "30000"
-      POLL_DURATION_MS: "285000"
+      POLL_DURATION_MS: "1740000"
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4

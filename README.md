@@ -4,7 +4,7 @@
 
 ## GitHub Actions
 
-工作流位于 `.github/workflows/ths-monitor.yml`，每 5 分钟由 GitHub 触发一次，每次运行内部每 30 秒轮询一次。GitHub 的定时任务可能排队延迟，不能保证严格实时的 30 秒间隔。
+工作流位于 `.github/workflows/ths-monitor.yml`，每 30 分钟由 GitHub 触发一次，每次运行约 29 分钟，内部每 30 秒轮询一次。GitHub 的定时任务可能排队延迟或漏触发，不能保证严格实时的 30 秒间隔。
 
 在仓库的 **Settings → Secrets and variables → Actions** 中添加：
 
@@ -23,7 +23,7 @@ npm test
 SMTP_USERNAME="你的QQ邮箱" SMTP_PASSWORD="SMTP授权码" npm start
 ```
 
-本地默认只检查一次。需要持续轮询时，可设置 `POLL_DURATION_MS=285000`；`POLL_INTERVAL_MS` 默认是 `30000`。也可以通过 `DATA_DIR` 修改数据目录。
+本地默认只检查一次。需要持续轮询时，可设置 `POLL_DURATION_MS=1740000`（29 分钟）；`POLL_INTERVAL_MS` 默认是 `30000`。也可以通过 `DATA_DIR` 修改数据目录。
 
 ## 数据格式
 
