@@ -1,0 +1,66 @@
+name: Monitor THS posts
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ths-post-monitor
+  cancel-in-progress: false
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    env:
+      SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}
+      SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+      MAIL_TO: neaya1024@qq.com
+      POLL_INTERVAL_MS: "30000"
+      POLL_DURATION_MS: "285000"
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build and test
+        run: npm test
+
+      - name: Monitor latest post
+        run: npm start
+
+      - name: Persist post snapshots
+        if: always()
+        shell: bash
+        run: |
+          if [ ! -d data/ths ]; then
+            echo "No post snapshots to persist"
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git status --short
+          git add -- data/ths
+          git diff --cached --check
+          git diff --cached --stat
+
+          if git diff --cached --quiet; then
+            echo "No snapshot changes"
+            exit 0
+          fi
+
+          git commit -m "chore(data): update THS post snapshot"
+          git push
