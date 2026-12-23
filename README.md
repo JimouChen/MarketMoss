@@ -4,7 +4,7 @@
 
 ## GitHub Actions
 
-工作流位于 `.github/workflows/ths-monitor.yml`，每 30 分钟由 GitHub 触发一次，每次运行约 29 分钟，内部每 30 秒轮询一次。GitHub 的定时任务可能排队延迟或漏触发，不能保证严格实时的 30 秒间隔。
+工作流位于 `.github/workflows/ths-monitor.yml`，目前仅支持手动触发，不配置自动定时调度。每次手动运行约 29 分钟，内部每 30 秒轮询一次。
 
 在仓库的 **Settings → Secrets and variables → Actions** 中添加：
 
